@@ -1,0 +1,43 @@
+{
+  "name": "Rocket.Chat Codespaces (16 GB)",
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+  "remoteUser": "codespace",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Rocket.Chat preview",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    },
+    "3100": {
+      "onAutoForward": "ignore"
+    },
+    "3101": {
+      "onAutoForward": "ignore"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "bash .devcontainer/codespaces/bootstrap.sh",
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "codespaces": {
+      "disableAutomaticConfiguration": true
+    },
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
