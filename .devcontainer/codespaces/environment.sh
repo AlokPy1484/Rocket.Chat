@@ -14,7 +14,7 @@ fi
 
 RC_NVM_SCRIPT="${NVM_DIR:-/usr/local/share/nvm}/nvm.sh"
 if [[ ! -s "$RC_NVM_SCRIPT" ]]; then
-  printf '%s\n' 'The Codespaces universal image did not provide nvm at the expected path.' >&2
+  printf '%s\n' 'The Codespaces Node image did not provide nvm at the expected path.' >&2
   return 1
 fi
 # nvm is sourced with nounset disabled because its initialization uses unset vars.

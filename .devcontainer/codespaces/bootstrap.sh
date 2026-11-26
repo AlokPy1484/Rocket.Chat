@@ -2,6 +2,12 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/environment.sh"
 
+if ! command -v git-lfs >/dev/null 2>&1; then
+  sudo apt-get update
+  sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git-lfs
+fi
+git lfs install --local --skip-repo
+
 nvm install "$RC_NODE_PIN"
 nvm use "$RC_NODE_PIN"
 nvm alias default "$RC_NODE_PIN"
