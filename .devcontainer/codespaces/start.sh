@@ -11,6 +11,10 @@ export RC_DEV_ALLOWED_HOSTS="$RC_PREVIEW_HOST"
 export PORT=3000
 export METEOR_PORT=3100
 export BIND_IP=0.0.0.0
+export TURBO_CONCURRENCY="${TURBO_CONCURRENCY:-2}"
+if [[ -z "${NODE_OPTIONS:-}" ]]; then
+  export NODE_OPTIONS=--max-old-space-size=4096
+fi
 
 printf 'Rocket.Chat preview: %s\n' "$ROOT_URL"
 printf '%s\n' 'Use Ports > 3000 > Open in Browser. Confirm its visibility is Private.'
